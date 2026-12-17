@@ -10,17 +10,7 @@ const REPO = 'https://github.com/lezer-parser/java'
 const COMMIT = 'd89968838ccfc8d2a11557d669a8e1bca2f7a8bb'
 
 const getTestName = (line) => {
-  return (
-    'codemirror-' +
-    line
-      .toLowerCase()
-      .slice(1)
-      .trim()
-      .replaceAll(' ', '-')
-      .replaceAll('/', '-')
-      .replaceAll(',', '')
-      .replaceAll('_', '-')
-  )
+  return 'codemirror-' + line.toLowerCase().slice(1).trim().replaceAll(' ', '-').replaceAll('/', '-').replaceAll(',', '').replaceAll('_', '-')
 }
 
 const getTestContent = (lines) => {
@@ -74,10 +64,7 @@ const getAllTests = async (folder) => {
 
 const writeTestFiles = async (allTests) => {
   for (const test of allTests) {
-    await writeFile(
-      `${root}/test/cases/${test.testName}.java`,
-      test.testContent,
-    )
+    await writeFile(`${root}/test/cases/${test.testName}.java`, test.testContent)
   }
 }
 
@@ -88,11 +75,7 @@ const main = async () => {
   process.chdir(`${root}/.tmp/code-mirror-java`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/code-mirror-java/test`,
-    `${root}/.tmp/code-mirror-cases`,
-    { recursive: true },
-  )
+  await cp(`${root}/.tmp/code-mirror-java/test`, `${root}/.tmp/code-mirror-cases`, { recursive: true })
   await rm(`${root}/.tmp/code-mirror-cases/test-java.js`)
   const allTests = await getAllTests(`${root}/.tmp/code-mirror-cases`)
   await writeTestFiles(allTests)

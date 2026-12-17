@@ -52,8 +52,7 @@ const parseFile = (content) => {
           index = 1
         } else if (line.includes(tokenizeLinePrefix)) {
           state = 'top'
-          const startIndex =
-            line.indexOf(tokenizeLinePrefix) + tokenizeLinePrefix.length
+          const startIndex = line.indexOf(tokenizeLinePrefix) + tokenizeLinePrefix.length
           const endIndex = -1
           const testContent = line.slice(startIndex, endIndex)
           if (!testName) {
@@ -102,10 +101,7 @@ const getAllTests = async (file) => {
 
 const writeTestFiles = async (allTests) => {
   for (const test of allTests) {
-    await writeFile(
-      `${root}/test/cases/${test.testName}.java`,
-      test.testContent,
-    )
+    await writeFile(`${root}/test/cases/${test.testName}.java`, test.testContent)
   }
 }
 
@@ -116,14 +112,8 @@ const main = async () => {
   process.chdir(`${root}/.tmp/atom-language-java`)
   await execaCommand(`git checkout ${COMMIT}`)
   process.chdir(root)
-  await cp(
-    `${root}/.tmp/atom-language-java/spec`,
-    `${root}/.tmp/atom-language-java-cases`,
-    { recursive: true },
-  )
-  const allTests = await getAllTests(
-    `${root}/.tmp/atom-language-java-cases/java-spec.coffee`,
-  )
+  await cp(`${root}/.tmp/atom-language-java/spec`, `${root}/.tmp/atom-language-java-cases`, { recursive: true })
+  const allTests = await getAllTests(`${root}/.tmp/atom-language-java-cases/java-spec.coffee`)
   await writeTestFiles(allTests)
 }
 
