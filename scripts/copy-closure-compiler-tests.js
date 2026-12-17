@@ -51,10 +51,7 @@ const getAllTests = async (folder) => {
 
 const writeTestFiles = async (allTests) => {
   for (const test of allTests) {
-    await writeFile(
-      `${root}/test/cases/${test.testName}.java`,
-      test.testContent,
-    )
+    await writeFile(`${root}/test/cases/${test.testName}.java`, test.testContent)
   }
 }
 
